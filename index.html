@@ -3,11 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f5f3ee">
+<meta name="theme-color" content="#080d16">
 <meta name="description" content="A short personal blog about life as an ICT student.">
 <title>A Life of an ICT Student</title>
 <style>
-:root{--paper:#f5f3ee;--ink:#22231f;--muted:#77776f;--line:#d9d6cd;--accent:#536b57}
+:root{--paper:#080d16;--ink:#e7edf5;--muted:#8290a3;--line:rgba(130,160,190,.2);--accent:#59d6c5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background-color:var(--paper);background-image:linear-gradient(rgba(85,135,165,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(85,135,165,.075) 1px,transparent 1px),radial-gradient(ellipse at 15% 0%,rgba(25,105,120,.22),transparent 48%),radial-gradient(ellipse at 90% 35%,rgba(38,72,140,.18),transparent 42%);background-size:36px 36px,36px 36px,auto,auto;color:var(--ink);font:16px/1.7 Georgia,"Times New Roman",serif}
+.wrap{width:min(1050px,calc(100% - 40px));margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:25px 0;border-bottom:1px solid var(--line);font:12px/1.4 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}.top a{color:var(--ink);text-decoration:none}
+.hero{padding:76px 0 42px;max-width:790px}.eyebrow{font:12px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(42px,7vw,78px);line-height:.98;letter-spacing:-.045em;font-weight:400;margin:20px 0}.intro{font-size:20px;color:#aab6c5;max-width:650px}
+.photo{margin:34px 0 0;position:relative;border:1px solid rgba(89,214,197,.38);padding:8px;background:rgba(10,20,32,.78);box-shadow:0 18px 55px rgba(0,0,0,.28)}.photo img{display:block;width:100%;height:auto;max-height:590px;object-fit:cover}.photo figcaption{font:11px Arial,sans-serif;letter-spacing:.08em;color:var(--muted);padding:10px 4px 2px;text-transform:uppercase}
+.story{display:grid;grid-template-columns:150px 1fr;gap:35px;padding:58px 0;border-bottom:1px solid var(--line)}.label{font:11px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);padding-top:8px}.copy{max-width:650px}.copy h2{font-size:32px;line-height:1.15;font-weight:400;margin:0 0 18px}.copy p{margin:0 0 16px;color:#aab6c5}.second{margin-top:30px;border:1px solid rgba(89,214,197,.3);padding:7px;background:rgba(10,20,32,.7)}.second img{width:100%;height:auto;display:block;max-height:430px;object-fit:cover}.second figcaption{font:11px Arial,sans-serif;color:var(--muted);padding:8px 2px 0;text-transform:uppercase;letter-spacing:.08em}.closing{padding:50px 0 70px;text-align:center}.closing p{font-size:22px;max-width:600px;margin:0 auto;color:#b7c3d1}.foot{border-top:1px solid var(--line);padding:20px 0 30px;color:var(--muted);font:11px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between}
+@media(max-width:650px){.hero{padding-top:52px}.story{grid-template-columns:1fr;gap:12px;padding:40px 0}.copy h2{font-size:28px}.intro{font-size:18px}.foot{gap:12px;flex-direction:column}}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Georgia,"Times New Roman",serif}
 .wrap{width:min(1050px,calc(100% - 40px));margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:25px 0;border-bottom:1px solid var(--line);font:12px/1.4 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}.top a{color:var(--ink);text-decoration:none}
 .hero{padding:76px 0 42px;max-width:790px}.eyebrow{font:12px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(42px,7vw,78px);line-height:.98;letter-spacing:-.045em;font-weight:400;margin:20px 0}.intro{font-size:20px;color:#5c5c55;max-width:650px}
@@ -23,7 +29,7 @@
 <div class="eyebrow">A personal look inside the computer laboratory</div>
 <h1>A Life of an<br>ICT Student</h1>
 <p class="intro">A little glimpse of learning, exploring, and spending time with technology.</p>
-<figure class="photo"><img src="images/ict-lab-code.webp" alt="ICT student working on a laptop in the computer laboratory"><figcaption>One moment from the ICT laboratory</figcaption></figure>
+<figure class="photo"><img src="images/ict-lab-code.jpg" alt="ICT student working on a laptop in the computer laboratory"><figcaption>One moment from the ICT laboratory</figcaption></figure>
 </section>
 <section class="story">
 <div class="label">01 / The experience</div>
@@ -36,7 +42,7 @@
 <div class="label">02 / Beyond the screen</div>
 <div class="copy"><h2>More than just computers</h2>
 <p>ICT is not only about typing code or using devices. It is also about curiosity, problem-solving, and being willing to learn. Even simple moments during class become part of the experience.</p>
-<figure class="second"><img src="images/ict-lab-phone.webp" alt="A student using a phone inside the ICT computer laboratory"><figcaption>A quiet moment during laboratory time</figcaption></figure>
+<figure class="second"><img src="images/ict-lab-phone.jpg" alt="A student using a phone inside the ICT computer laboratory"><figcaption>A quiet moment during laboratory time</figcaption></figure>
 </div>
 </section>
 <section class="closing"><p>Every lesson, every challenge, and every new discovery is part of the journey. This is my life as an ICT student, one day at a time.</p></section>
