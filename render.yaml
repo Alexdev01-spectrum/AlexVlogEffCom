@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: alex-ict-student-blog
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
