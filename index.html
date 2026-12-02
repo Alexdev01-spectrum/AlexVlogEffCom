@@ -4,48 +4,63 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080d16">
-<meta name="description" content="A short personal blog about life as an ICT student.">
+<meta name="description" content="A personal look at learning, growing, and finding inspiration as an ICT student.">
 <title>A Life of an ICT Student</title>
 <style>
-:root{--paper:#080d16;--ink:#e7edf5;--muted:#8290a3;--line:rgba(130,160,190,.2);--accent:#59d6c5}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background-color:var(--paper);background-image:linear-gradient(rgba(85,135,165,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(85,135,165,.075) 1px,transparent 1px),radial-gradient(ellipse at 15% 0%,rgba(25,105,120,.22),transparent 48%),radial-gradient(ellipse at 90% 35%,rgba(38,72,140,.18),transparent 42%);background-size:36px 36px,36px 36px,auto,auto;color:var(--ink);font:16px/1.7 Georgia,"Times New Roman",serif}
-.wrap{width:min(1050px,calc(100% - 40px));margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:25px 0;border-bottom:1px solid var(--line);font:12px/1.4 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}.top a{color:var(--ink);text-decoration:none}
-.hero{padding:76px 0 42px;max-width:790px}.eyebrow{font:12px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(42px,7vw,78px);line-height:.98;letter-spacing:-.045em;font-weight:400;margin:20px 0}.intro{font-size:20px;color:#aab6c5;max-width:650px}
-.photo{margin:34px 0 0;position:relative;border:1px solid rgba(89,214,197,.38);padding:8px;background:rgba(10,20,32,.78);box-shadow:0 18px 55px rgba(0,0,0,.28)}.photo img{display:block;width:100%;height:auto;max-height:590px;object-fit:cover}.photo figcaption{font:11px Arial,sans-serif;letter-spacing:.08em;color:var(--muted);padding:10px 4px 2px;text-transform:uppercase}
-.story{display:grid;grid-template-columns:150px 1fr;gap:35px;padding:58px 0;border-bottom:1px solid var(--line)}.label{font:11px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);padding-top:8px}.copy{max-width:650px}.copy h2{font-size:32px;line-height:1.15;font-weight:400;margin:0 0 18px}.copy p{margin:0 0 16px;color:#aab6c5}.second{margin-top:30px;border:1px solid rgba(89,214,197,.3);padding:7px;background:rgba(10,20,32,.7)}.second img{width:100%;height:auto;display:block;max-height:430px;object-fit:cover}.second figcaption{font:11px Arial,sans-serif;color:var(--muted);padding:8px 2px 0;text-transform:uppercase;letter-spacing:.08em}.closing{padding:50px 0 70px;text-align:center}.closing p{font-size:22px;max-width:600px;margin:0 auto;color:#b7c3d1}.foot{border-top:1px solid var(--line);padding:20px 0 30px;color:var(--muted);font:11px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between}
-@media(max-width:650px){.hero{padding-top:52px}.story{grid-template-columns:1fr;gap:12px;padding:40px 0}.copy h2{font-size:28px}.intro{font-size:18px}.foot{gap:12px;flex-direction:column}}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Georgia,"Times New Roman",serif}
-.wrap{width:min(1050px,calc(100% - 40px));margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:25px 0;border-bottom:1px solid var(--line);font:12px/1.4 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}.top a{color:var(--ink);text-decoration:none}
-.hero{padding:76px 0 42px;max-width:790px}.eyebrow{font:12px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(42px,7vw,78px);line-height:.98;letter-spacing:-.045em;font-weight:400;margin:20px 0}.intro{font-size:20px;color:#5c5c55;max-width:650px}
-.photo{margin:34px 0 0;position:relative}.photo img{display:block;width:100%;height:auto;max-height:590px;object-fit:cover}.photo figcaption{font:11px Arial,sans-serif;letter-spacing:.08em;color:var(--muted);padding-top:10px;text-transform:uppercase}
-.story{display:grid;grid-template-columns:150px 1fr;gap:35px;padding:58px 0;border-bottom:1px solid var(--line)}.label{font:11px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);padding-top:8px}.copy{max-width:650px}.copy h2{font-size:32px;line-height:1.15;font-weight:400;margin:0 0 18px}.copy p{margin:0 0 16px;color:#55564f}.second{margin-top:30px}.second img{width:100%;height:auto;display:block;max-height:430px;object-fit:cover}.closing{padding:50px 0 70px;text-align:center}.closing p{font-size:22px;max-width:600px;margin:0 auto;color:#55564f}.foot{border-top:1px solid var(--line);padding:20px 0 30px;color:var(--muted);font:11px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between}
-@media(max-width:650px){.hero{padding-top:52px}.story{grid-template-columns:1fr;gap:12px;padding:40px 0}.copy h2{font-size:28px}.intro{font-size:18px}.foot{gap:12px;flex-direction:column}}
+:root{color-scheme:dark;--bg:#080d16;--panel:#0d1724;--text:#e8eef6;--muted:#a3b0c0;--soft:#718195;--line:rgba(139,177,199,.18);--accent:#61dfce;--blue:#6ca9ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(rgba(100,153,180,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(100,153,180,.055) 1px,transparent 1px),radial-gradient(ellipse at 12% 0%,rgba(28,132,132,.2),transparent 42%),radial-gradient(ellipse at 92% 30%,rgba(48,89,157,.16),transparent 38%);background-size:38px 38px,38px 38px,auto,auto;color:var(--text);font:16px/1.75 Georgia,"Times New Roman",serif}
+.wrap{width:min(1000px,calc(100% - 40px));margin:auto}
+.hero{padding:clamp(65px,10vw,112px) 0 54px;max-width:820px}
+.kicker{display:inline-flex;align-items:center;gap:10px;color:var(--accent);font:11px/1.4 Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.kicker:before{content:"";width:28px;height:1px;background:var(--accent)}
+h1{font-size:clamp(44px,8vw,82px);line-height:.99;letter-spacing:-.055em;font-weight:400;margin:22px 0 24px}
+.intro{font-size:clamp(18px,2.5vw,21px);line-height:1.65;color:var(--muted);max-width:650px;margin:0}
+.photo{margin:42px 0 0;padding:8px;background:linear-gradient(135deg,rgba(97,223,206,.28),rgba(108,169,255,.12));border:1px solid var(--line);border-radius:5px;box-shadow:0 24px 70px rgba(0,0,0,.3)}
+.photo img{display:block;width:100%;height:auto;max-height:590px;object-fit:cover;border-radius:2px}
+figcaption{font:10px/1.5 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);padding:12px 5px 3px}
+.story{display:grid;grid-template-columns:150px minmax(0,1fr);gap:34px;padding:54px 0;border-top:1px solid var(--line)}
+.label{font:11px/1.5 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);padding-top:7px}
+.copy{max-width:680px}
+.copy h2{font-size:clamp(27px,4vw,36px);line-height:1.15;font-weight:400;letter-spacing:-.025em;margin:0 0 18px}
+.copy p{margin:0 0 16px;color:var(--muted)}
+.second{margin:30px 0 0;padding:7px;background:var(--panel);border:1px solid var(--line);border-radius:4px}
+.second img{width:100%;height:auto;max-height:440px;display:block;object-fit:cover}
+.closing{position:relative;overflow:hidden;margin:30px 0 70px;padding:clamp(30px,6vw,58px);text-align:center;border:1px solid rgba(97,223,206,.2);background:linear-gradient(135deg,rgba(18,53,65,.68),rgba(13,23,36,.88));border-radius:5px}
+.closing:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(97,223,206,.1),transparent 65%);pointer-events:none}
+.closing p{position:relative;font-size:clamp(20px,3vw,25px);line-height:1.55;max-width:680px;margin:0 auto;color:var(--text)}
+.foot{border-top:1px solid var(--line);padding:20px 0 30px;color:var(--soft);font:10px/1.5 Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;display:flex;justify-content:space-between;gap:12px}
+@media(max-width:650px){.hero{padding-top:60px}.story{grid-template-columns:1fr;gap:12px;padding:40px 0}.foot{flex-direction:column}.photo{margin-top:30px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="wrap top"><a href="#">ICT JOURNAL</a><span>Student life · A short blog</span></header>
 <main class="wrap">
 <section class="hero">
-<div class="eyebrow">A personal look inside the computer laboratory</div>
+<div class="kicker">Learning · Growing · Creating</div>
 <h1>A Life of an<br>ICT Student</h1>
-<p class="intro">A little glimpse of learning, exploring, and spending time with technology.</p>
-<figure class="photo"><img src="images/ict-lab-code.jpg" alt="ICT student working on a laptop in the computer laboratory"><figcaption>One moment from the ICT laboratory</figcaption></figure>
+<p class="intro">Every day brings something new to learn. Between the screens, lessons, and little challenges, I'm discovering what I'm capable of, one step at a time.</p>
+<figure class="photo"><img src="images/ict-lab-code.jpg" alt="ICT student working on a laptop in the computer laboratory"><figcaption>A day of learning in the ICT laboratory</figcaption></figure>
 </section>
 <section class="story">
-<div class="label">01 / The experience</div>
-<div class="copy"><h2>Learning one step at a time</h2>
-<p>Being an ICT student means spending time around computers and learning how technology works. In the laboratory, every activity is a chance to practice, explore, and understand something new.</p>
-<p>There are times when things take a while to figure out, but that is part of learning. Each small task helps build patience and confidence.</p>
+<div class="label">01 / Keep learning</div>
+<div class="copy">
+<h2>Small steps still move you forward.</h2>
+<p>Being an ICT student gives me the chance to explore technology and learn by doing. In the computer laboratory, every activity is an opportunity to try something, make mistakes, and understand a little more than I did yesterday.</p>
+<p>Not everything comes easily. Sometimes I need extra time to figure things out, but I am learning that progress does not have to be perfect. What matters is showing up, staying curious, and trying again.</p>
 </div>
 </section>
 <section class="story">
-<div class="label">02 / Beyond the screen</div>
-<div class="copy"><h2>More than just computers</h2>
-<p>ICT is not only about typing code or using devices. It is also about curiosity, problem-solving, and being willing to learn. Even simple moments during class become part of the experience.</p>
-<figure class="second"><img src="images/ict-lab-phone.jpg" alt="A student using a phone inside the ICT computer laboratory"><figcaption>A quiet moment during laboratory time</figcaption></figure>
+<div class="label">02 / Stay curious</div>
+<div class="copy">
+<h2>There is always more to discover.</h2>
+<p>ICT is more than computers and devices. It teaches me to think, solve problems, and look for new ways to do things. Even the simple moments in class remind me that learning can happen anywhere, as long as I stay open to it.</p>
+<figure class="second"><img src="images/ict-lab-phone.jpg" alt="A student using a phone inside the ICT computer laboratory"><figcaption>Another small moment from the school day</figcaption></figure>
 </div>
 </section>
-<section class="closing"><p>Every lesson, every challenge, and every new discovery is part of the journey. This is my life as an ICT student, one day at a time.</p></section>
+<section class="closing"><p>I may still have a lot to learn, but every challenge is helping me grow. This is only one part of my journey, and I'm looking forward to what comes next.</p></section>
 </main>
 <footer class="wrap foot"><span>A Life of an ICT Student</span><span>Made from real moments · 2026</span></footer>
-</body></html>
+</body>
+</html>
