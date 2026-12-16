@@ -1,46 +1,73 @@
 # A Life of an ICT Student
 
-A personal, reflective blog page about learning and growing as an ICT student.
+A small, fast, dependency-light static blog. Posts are Markdown files; a ~400-line Node script turns them into plain HTML.
 
-Built with plain HTML, CSS, and a little vanilla JavaScript — no frameworks.
+**Live:** https://alex-ict-student-blog.onrender.com/
 
-## Features
+## Write a post
 
-- Editorial dark design with a light theme (follows the OS, with a saved manual toggle)
-- Two-column hero, window-framed photo, principles strip, numbered chapters, pull quote
-- Reading-progress bar, frosted sticky header, scrollspy nav (IntersectionObserver)
-- Staggered scroll reveals and cursor-spotlight cards (hover devices only)
-- Accessible: skip link, focus styles, `aria-current`, semantic landmarks, `prefers-reduced-motion`
-- Responsive WebP/JPEG images, Open Graph preview, favicon, print styles
-- Works without JavaScript
-
-## Project structure
-
-```
-index.html        markup + meta
-css/style.css     tokens → base → layout → components → motion → a11y
-js/main.js        theme, scroll UI, scrollspy, reveal, spotlight
-images/           responsive photos + share image
-render.yaml       Render static-site config (cache + security headers)
+```bash
+npm run new "My post title"      # creates src/posts/YYYY-MM-DD-my-post-title.md (as a draft)
 ```
 
-## Run locally
+Edit the file, remove `draft: true`, commit and push. Render rebuilds automatically.
 
-Run `python3 -m http.server` in this folder and open http://localhost:8000 (or just open `index.html`).
+### Front matter
 
-## Photos
+```yaml
+---
+title: My post title          # required
+date: 2026-12-20              # required (YYYY-MM-DD)
+summary: One or two sentences for the posts list and link previews.   # required
+tags: [learning, projects]    # optional → /tags/<tag>/ pages
+cover: /images/my-photo       # optional, see "Images"
+coverAlt: Describe the photo
+coverCaption: Optional caption
+updated: 2026-12-22           # optional
+draft: true                   # hidden from the site until removed
+---
+```
 
-The page uses two photos in `images/`, each exported at 800px and 1600px wide (WebP + JPEG fallback):
+Markdown supports headings (`##` get anchor links), lists, links, quotes, code blocks and images.
 
-- `ict-lab-code-*` — working on the laptop
-- `ict-lab-phone-*` — using the phone in the lab
-- `og-cover.jpg` — 1200×630 share preview
+### Images
 
-## Deploy on Render
+Put a photo in `public/images/` as four files (800 px and 1600 px wide, WebP + JPEG):
 
-Create a **Static Site** connected to this repository:
+```
+my-photo-800.webp  my-photo-1600.webp  my-photo-800.jpg  my-photo-1600.jpg
+```
 
-- Build command: leave blank
-- Publish directory: `.`
+Then use it without an extension: `![Alt text](/images/my-photo "Optional caption")` or `cover: /images/my-photo`.
+The build fails with a clear message if a variant is missing.
 
-That’s it.
+## Develop
+
+```bash
+npm install
+npm run dev        # build + serve dist/ on http://localhost:8000
+```
+
+`INCLUDE_DRAFTS=1 npm run build` also builds drafts.
+
+## What you get
+
+- Home, posts archive grouped by year, post pages with previous/next, tag pages, 404
+- RSS (`/feed.xml`), `sitemap.xml`, `robots.txt`, canonical URLs, Open Graph/Twitter cards, JSON-LD
+- Dark/light theme (follows the OS, saved toggle), reading-progress bar, scroll reveals
+- Accessible: skip link, focus styles, landmarks, `aria-current`, `prefers-reduced-motion`
+- Responsive WebP/JPEG images, print styles, works without JavaScript
+
+## Structure
+
+```
+src/posts/        Markdown posts
+public/           copied as-is to dist/ (css/, js/, images/)
+scripts/build.mjs the generator (templates + markdown)
+scripts/new-post.mjs
+render.yaml       Render config: npm ci && npm run build → publish dist/
+```
+
+## Deploy (Render)
+
+Static Site connected to this repo: build command `npm ci && npm run build`, publish directory `dist` (already set in `render.yaml`).

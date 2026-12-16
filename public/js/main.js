@@ -68,36 +68,6 @@
     window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
   });
 
-  /* ---------- Scrollspy (IntersectionObserver, no layout thrashing) ---------- */
-  const navLinks = $$(".nav a");
-  const spyTargets = navLinks
-    .map((a) => $(a.getAttribute("href")))
-    .filter(Boolean);
-
-  const setActive = (id) => {
-    navLinks.forEach((a) => {
-      const on = a.getAttribute("href") === `#${id}`;
-      if (on) a.setAttribute("aria-current", "true");
-      else a.removeAttribute("aria-current");
-    });
-  };
-
-  if ("IntersectionObserver" in window) {
-    const spy = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) setActive(entry.target.id);
-      });
-    }, { rootMargin: "-40% 0px -55% 0px" });
-    spyTargets.forEach((el) => spy.observe(el));
-
-    // Clear the highlight when back in the hero.
-    const hero = $(".hero");
-    if (hero) {
-      new IntersectionObserver(([e]) => { if (e.isIntersecting) setActive(""); },
-        { rootMargin: "-30% 0px -60% 0px" }).observe(hero);
-    }
-  }
-
   /* ---------- Reveal on scroll ---------- */
   const revealEls = $$(".reveal");
   if ("IntersectionObserver" in window && !reduceMotion) {
