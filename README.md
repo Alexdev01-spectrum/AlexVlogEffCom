@@ -12,7 +12,10 @@ Built with plain HTML, CSS, and a little vanilla JavaScript — no frameworks.
 - Scroll-triggered fade-in animations
 - Interactive image hover effects
 - Responsive layout (mobile-friendly)
-- Accessible and respects `prefers-reduced-motion`
+- Accessible: skip link, focus styles, `aria-current` nav, respects `prefers-reduced-motion`
+- Responsive WebP/JPEG images (~100 KB instead of 1.7 MB each)
+- Open Graph / Twitter share preview and favicon
+- Works without JavaScript
 
 ## Run locally
 
@@ -20,10 +23,11 @@ Just open `index.html` in a browser.
 
 ## Photos
 
-The page uses these two images inside the `images` folder:
+The page uses two photos in `images/`, each exported at 800px and 1600px wide (WebP + JPEG fallback):
 
-- `images/ict-lab-code.jpg` — working on the laptop
-- `images/ict-lab-phone.jpg` — using the phone in the lab
+- `ict-lab-code-*` — working on the laptop
+- `ict-lab-phone-*` — using the phone in the lab
+- `og-cover.jpg` — 1200×630 share preview
 
 ## Deploy on Render
 

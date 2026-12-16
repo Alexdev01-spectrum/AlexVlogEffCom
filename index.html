@@ -1,11 +1,22 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#05070b">
 <meta name="description" content="A personal look at learning, growing, and finding inspiration as an ICT student.">
 <title>A Life of an ICT Student</title>
+<link rel="canonical" href="https://alex-ict-student-blog.onrender.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070b'/%3E%3Cpath d='M22 24l-10 8 10 8M42 24l10 8-10 8M35 20l-6 24' fill='none' stroke='%2364e0d0' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A Life of an ICT Student">
+<meta property="og:description" content="A personal look at learning, growing, and finding inspiration as an ICT student.">
+<meta property="og:url" content="https://alex-ict-student-blog.onrender.com/">
+<meta property="og:image" content="https://alex-ict-student-blog.onrender.com/images/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" type="image/webp" href="images/ict-lab-code-1600.webp" imagesrcset="images/ict-lab-code-800.webp 800w, images/ict-lab-code-1600.webp 1600w" imagesizes="(min-width: 1176px) 1120px, 100vw">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -447,6 +458,44 @@ h1 {
   transform: translateY(-3px);
 }
 
+/* Accessibility */
+.skip {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 400;
+  padding: 10px 18px;
+  border-radius: 100px;
+  background: var(--accent);
+  color: #04110f;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-80px);
+  transition: transform 0.3s var(--ease);
+}
+.skip:focus { transform: translateY(0); }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* Touch devices have no hover, so always show captions */
+@media (hover: none) {
+  .photo figcaption { opacity: 1; transform: none; }
+  .photo:hover, .second:hover { transform: none; }
+  .photo:hover img, .second:hover img { transform: none; }
+}
+
+/* If JavaScript is off, never leave content hidden */
+.no-js .story,
+.no-js .closing {
+  opacity: 1;
+  transform: none;
+}
+
 /* Animation */
 @keyframes enter {
   to {
@@ -494,6 +543,8 @@ h1 {
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.remove('no-js')</script>
+<a class="skip" href="#main">Skip to content</a>
 
 <div class="atmosphere" aria-hidden="true"></div>
 <div class="progress" id="progress" aria-hidden="true"></div>
@@ -508,14 +559,17 @@ h1 {
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="main">
   <section class="hero">
     <div class="kicker">Learning · Growing · Creating</div>
     <h1>A Life of an<br>ICT Student</h1>
     <p class="intro">Every day brings something new to learn. Between the screens, lessons, and little challenges, I'm discovering what I'm capable of, one step at a time.</p>
 
     <figure class="photo">
-      <img src="images/ict-lab-code.jpg" alt="ICT student working on a laptop in the computer laboratory" loading="eager" width="1100" height="620">
+      <picture>
+        <source type="image/webp" srcset="images/ict-lab-code-800.webp 800w, images/ict-lab-code-1600.webp 1600w" sizes="(min-width: 1176px) 1120px, 100vw">
+        <img src="images/ict-lab-code-1600.jpg" srcset="images/ict-lab-code-800.jpg 800w, images/ict-lab-code-1600.jpg 1600w" sizes="(min-width: 1176px) 1120px, 100vw" alt="ICT student working on a laptop in the computer laboratory" width="1600" height="900" fetchpriority="high" decoding="async">
+      </picture>
       <figcaption>A day of learning in the ICT laboratory</figcaption>
     </figure>
   </section>
@@ -536,7 +590,10 @@ h1 {
       <p>ICT is more than computers and devices. It teaches me to think, solve problems, and look for new ways to do things. Even the simple moments in class remind me that learning can happen anywhere, as long as I stay open to it.</p>
 
       <figure class="second">
-        <img src="images/ict-lab-phone.jpg" alt="A student using a phone inside the ICT computer laboratory" loading="lazy" width="900" height="500">
+        <picture>
+          <source type="image/webp" srcset="images/ict-lab-phone-800.webp 800w, images/ict-lab-phone-1600.webp 1600w" sizes="(min-width: 780px) 560px, 100vw">
+          <img src="images/ict-lab-phone-1600.jpg" srcset="images/ict-lab-phone-800.jpg 800w, images/ict-lab-phone-1600.jpg 1600w" sizes="(min-width: 780px) 560px, 100vw" alt="A student using a phone inside the ICT computer laboratory" width="1600" height="900" loading="lazy" decoding="async">
+        </picture>
         <figcaption>Another small moment from the school day</figcaption>
       </figure>
     </div>
@@ -580,11 +637,18 @@ h1 {
       if (y >= sec.offsetTop - 160) current = sec.id;
     });
     navLinks.forEach(link => {
-      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+      const on = link.getAttribute('href') === '#' + current;
+      link.classList.toggle('active', on);
+      if (on) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current');
     });
   };
 
-  window.addEventListener('scroll', onScroll, { passive: true });
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { onScroll(); ticking = false; });
+  }, { passive: true });
   onScroll();
 
   const io = new IntersectionObserver(entries => {
@@ -600,13 +664,15 @@ h1 {
 
   navLinks.forEach(link => {
     link.addEventListener('click', e => {
-      e.preventDefault();
       const target = document.querySelector(link.getAttribute('href'));
       if (!target) return;
+      e.preventDefault();
+      target.classList.add('visible');
       window.scrollTo({
         top: target.getBoundingClientRect().top + window.scrollY - 100,
         behavior: 'smooth'
       });
+      history.replaceState(null, '', link.getAttribute('href'));
     });
   });
 

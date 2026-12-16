@@ -1,6 +1,7 @@
-Add your two photos to this folder using these filenames:
+Photos used by the page (each at 800px and 1600px wide, WebP + JPEG):
 
-- ict-lab-code.jpg
-- ict-lab-phone.jpg
+- ict-lab-code-800/1600 (.webp, .jpg)
+- ict-lab-phone-800/1600 (.webp, .jpg)
+- og-cover.jpg (1200x630 social preview)
 
-In GitHub, open this folder, choose Add file > Upload files, select the photos, then commit the changes to main.
+Keep your full-size originals elsewhere; the site only needs these.
