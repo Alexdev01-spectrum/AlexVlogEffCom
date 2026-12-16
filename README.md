@@ -6,20 +6,27 @@ Built with plain HTML, CSS, and a little vanilla JavaScript — no frameworks.
 
 ## Features
 
-- Clean dark editorial design
-- Smooth scroll progress indicator
-- Sticky header that appears on scroll
-- Scroll-triggered fade-in animations
-- Interactive image hover effects
-- Responsive layout (mobile-friendly)
-- Accessible: skip link, focus styles, `aria-current` nav, respects `prefers-reduced-motion`
-- Responsive WebP/JPEG images (~100 KB instead of 1.7 MB each)
-- Open Graph / Twitter share preview and favicon
+- Editorial dark design with a light theme (follows the OS, with a saved manual toggle)
+- Two-column hero, window-framed photo, principles strip, numbered chapters, pull quote
+- Reading-progress bar, frosted sticky header, scrollspy nav (IntersectionObserver)
+- Staggered scroll reveals and cursor-spotlight cards (hover devices only)
+- Accessible: skip link, focus styles, `aria-current`, semantic landmarks, `prefers-reduced-motion`
+- Responsive WebP/JPEG images, Open Graph preview, favicon, print styles
 - Works without JavaScript
+
+## Project structure
+
+```
+index.html        markup + meta
+css/style.css     tokens → base → layout → components → motion → a11y
+js/main.js        theme, scroll UI, scrollspy, reveal, spotlight
+images/           responsive photos + share image
+render.yaml       Render static-site config (cache + security headers)
+```
 
 ## Run locally
 
-Just open `index.html` in a browser.
+Run `python3 -m http.server` in this folder and open http://localhost:8000 (or just open `index.html`).
 
 ## Photos
 
