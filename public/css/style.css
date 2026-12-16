@@ -1219,3 +1219,55 @@ a {
   white-space: nowrap;
   border: 0;
 }
+
+
+/* ---------- Featured people stories ---------- */
+.section-note { color: var(--faint); font-family: var(--font-mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
+.people-grid { display:grid; grid-template-columns:1.15fr .85fr; gap:22px; }
+.person-card { position:relative; display:block; min-height:420px; overflow:hidden; border:1px solid var(--line-strong); border-radius:var(--radius-l); background:var(--surface); color:#fff; text-decoration:none; isolation:isolate; }
+.person-card img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .8s var(--ease); }
+.person-card--enzo img { object-position:center 38%; }
+.person-card--jef img { object-position:center; }
+.person-card:hover img { transform:scale(1.045); }
+.person-card__shade { position:absolute; inset:0; background:linear-gradient(180deg,transparent 25%,rgba(4,7,12,.18) 45%,rgba(4,7,12,.92) 100%); }
+.person-card__copy { position:absolute; inset:auto 30px 28px; display:flex; flex-direction:column; gap:8px; }
+.person-card__copy small,.person-hero__meta,.person-end > span { font-family:var(--font-mono); font-size:.7rem; letter-spacing:.15em; color:#a6e9df; }
+.person-card__copy strong { font-family:var(--font-serif); font-size:clamp(3rem,5vw,5.5rem); font-weight:400; line-height:.95; }
+.person-card__copy > span { display:flex; justify-content:space-between; align-items:center; color:rgba(255,255,255,.8); font-size:.9rem; }
+.person-card__copy b { font-size:1.2rem; font-weight:400; }
+.person-page { padding-bottom:clamp(64px,9vw,110px); }
+.person-hero { display:grid; grid-template-columns:.9fr 1.1fr; align-items:center; gap:clamp(32px,6vw,90px); padding-top:clamp(110px,13vw,160px); }
+.person-hero__copy h1 { margin:22px 0; font-family:var(--font-serif); font-size:clamp(3.5rem,7vw,7.4rem); font-weight:400; letter-spacing:-.055em; line-height:.93; text-wrap:balance; }
+.person-hero__copy h1 em { color:var(--accent); font-weight:400; }
+.person-hero__copy .page-head__lede { max-width:40ch; }
+.person-hero__meta { display:flex; flex-wrap:wrap; gap:18px; margin-top:30px; color:var(--faint); }
+.person-hero__image { position:relative; min-height:480px; max-height:680px; overflow:hidden; border:1px solid var(--line-strong); border-radius:var(--radius-l); background:var(--surface); }
+.person-hero__image img { width:100%; height:100%; min-height:480px; max-height:680px; object-fit:cover; }
+.person-hero__image-label { position:absolute; left:20px; bottom:20px; padding:9px 14px; border:1px solid rgba(255,255,255,.3); border-radius:100px; background:rgba(5,8,12,.62); color:white; font-family:var(--font-mono); font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; backdrop-filter:blur(12px); }
+.person-story { display:grid; grid-template-columns:.8fr 1.2fr; gap:40px; padding-block:clamp(70px,9vw,110px) 44px; border-bottom:1px solid var(--line); }
+.person-story__intro h2 { margin-top:14px; font-family:var(--font-serif); font-size:clamp(2rem,3vw,3.2rem); font-weight:400; line-height:1.05; letter-spacing:-.035em; }
+.person-story__body { max-width:62ch; color:var(--muted); font-size:1.02rem; line-height:1.85; }
+.person-story__body p + p { margin-top:1em; }
+.person-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; padding-top:36px; }
+.person-gallery__item { margin:0; overflow:hidden; border:1px solid var(--line); border-radius:var(--radius-l); background:var(--surface); }
+.person-gallery__item img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; }
+.person-gallery__item figcaption { display:flex; gap:14px; padding:16px 18px; color:var(--muted); font-size:.85rem; }
+.person-gallery__item figcaption span { color:var(--accent); font-family:var(--font-mono); font-size:.72rem; }
+.person-page--gaming .person-hero__image img { object-position:center; }
+.person-page--gaming .person-gallery { grid-template-columns:minmax(0,820px); justify-content:center; }
+.person-page--gaming .person-gallery__item img { aspect-ratio:16/9; }
+.person-end { display:flex; justify-content:space-between; align-items:center; gap:20px; padding-top:42px; border-top:1px solid var(--line); margin-top:48px; }
+@media(max-width:800px) {
+ .people-grid { grid-template-columns:1fr; }
+ .person-card { min-height:360px; }
+ .person-hero { grid-template-columns:1fr; padding-top:110px; }
+ .person-hero__image,.person-hero__image img { min-height:360px; max-height:560px; }
+ .person-story { grid-template-columns:1fr; gap:18px; }
+}
+@media(max-width:560px) {
+ .person-card { min-height:320px; }
+ .person-card__copy { inset:auto 20px 22px; }
+ .person-gallery { grid-template-columns:1fr; }
+ .person-gallery__item img { aspect-ratio:4/3; }
+ .person-end { align-items:flex-start; flex-direction:column; }
+}
