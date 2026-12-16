@@ -141,6 +141,8 @@ const icon = {
 
 const NAV = [
   { href: "/", label: "Home" },
+  { href: "/enzo/", label: "Enzo" },
+  { href: "/jef/", label: "Jef" },
   { href: "/posts/", label: "Posts" },
 ];
 
@@ -293,6 +295,24 @@ function homePage(posts) {
     <li class="principle"><span class="principle__num">03</span><span class="principle__title">Try again</span><span class="principle__text">A little more than I understood yesterday.</span></li>
   </ul>
 </div>
+
+
+<section class="section wrap people-section" aria-labelledby="people-title">
+  <div class="section-head reveal">
+    <div><p class="eyebrow">People &amp; passions</p><h2 id="people-title">Stories beyond the classroom</h2></div>
+    <span class="section-note">Three perspectives. One blog.</span>
+  </div>
+  <div class="people-grid">
+    <a class="person-card person-card--enzo reveal" href="/enzo/">
+      <img src="/images/enzo/Messenger_creation_59DA331C-D284-406C-9BE3-37642598EF24.jpeg" alt="Enzo playing pickleball on court" loading="lazy">
+      <span class="person-card__shade"></span><span class="person-card__copy"><small>SPORTS · PICKLEBALL</small><strong>Enzo</strong><span>On court, in the moment <b>↗</b></span></span>
+    </a>
+    <a class="person-card person-card--jef reveal" href="/jef/">
+      <img src="/images/jef/Messenger_creation_6BBA6708-EC09-492B-9EDB-702E8DB1FD45.jpeg" alt="Mobile Legends gameplay on a phone" loading="lazy">
+      <span class="person-card__shade"></span><span class="person-card__copy"><small>GAMING · MOBILE LEGENDS</small><strong>Jef</strong><span>Game on, one match at a time <b>↗</b></span></span>
+    </a>
+  </div>
+</section>
 
 <section class="section wrap" aria-labelledby="latest-title">
   <div class="section-head reveal">
@@ -451,6 +471,62 @@ function notFoundPage() {
   return layout({ title: "Page not found", description: "Page not found.", path: "/404.html", main, noindex: true });
 }
 
+
+/* ---------- featured people pages ---------- */
+function personPage({ name, category, title, summary, intro, images, path: pagePath, accent }) {
+  const gallery = images.map((item, index) => `<figure class="person-gallery__item reveal">
+    <img src="${item.src}" alt="${esc(item.alt)}" loading="lazy" decoding="async">
+    <figcaption><span>0${index + 1}</span>${esc(item.caption)}</figcaption>
+  </figure>`).join("");
+  const main = `<article class="person-page person-page--${accent}">
+    <header class="person-hero wrap">
+      <div class="person-hero__copy">
+        <a class="back" href="/">← Back to the blog</a>
+        <p class="eyebrow">${esc(category)}</p>
+        <h1>${esc(title)} <em>${esc(name)}.</em></h1>
+        <p class="page-head__lede">${esc(summary)}</p>
+        <div class="person-hero__meta"><span>FEATURED STORY</span><span>PHOTO JOURNAL</span></div>
+      </div>
+      <div class="person-hero__image">
+        <img src="${images[0].src}" alt="${esc(images[0].alt)}" fetchpriority="high">
+        <span class="person-hero__image-label">${esc(category)}</span>
+      </div>
+    </header>
+    <section class="wrap person-story">
+      <div class="person-story__intro"><p class="eyebrow">The story</p><h2>${esc(name)}’s world, in a few frames.</h2></div>
+      <div class="person-story__body"><p>${esc(intro)}</p><p>These moments capture the energy, focus, and enjoyment that come with spending time doing what you love.</p></div>
+    </section>
+    <section class="wrap person-gallery" aria-label="${esc(name)} photo gallery">${gallery}</section>
+    <div class="wrap person-end"><span>END OF FEATURE</span><a class="link-arrow" href="/">Explore more stories ${icon.arrow}</a></div>
+  </article>`;
+  return layout({ title: `${name} · ${category}`, description: summary, path: pagePath, main, image: images[0].src, imageSize: [1200, 1600] });
+}
+
+function enzoPage() {
+  return personPage({
+    name: "Enzo", category: "Sports · Pickleball", title: "The game is better",
+    summary: "A look at Enzo’s pickleball moments, from quick footwork to the focus behind every shot.",
+    intro: "Pickleball brings movement, timing, and a little friendly competition together. Enzo’s photos catch the action on court and the atmosphere around the game.",
+    path: "/enzo/", accent: "court",
+    images: [
+      { src: "/images/enzo/Messenger_creation_59DA331C-D284-406C-9BE3-37642598EF24.jpeg", alt: "Enzo playing pickleball while others watch from the sidelines", caption: "A rally in motion" },
+      { src: "/images/enzo/Messenger_creation_74A3AFAA-2330-47DF-8B6F-CCFEDCE10036.jpeg", alt: "Enzo reaching to play the ball on the pickleball court", caption: "Eyes on the ball" }
+    ]
+  });
+}
+
+function jefPage() {
+  return personPage({
+    name: "Jef", category: "Gaming · Mobile Legends", title: "One more match",
+    summary: "A late-night gaming moment with Mobile Legends on screen and the next match waiting.",
+    intro: "For Jef, mobile gaming is a space for strategy, quick decisions, and moments of competition. This snapshot captures a Mobile Legends session in its element.",
+    path: "/jef/", accent: "gaming",
+    images: [
+      { src: "/images/jef/Messenger_creation_6BBA6708-EC09-492B-9EDB-702E8DB1FD45.jpeg", alt: "A phone displaying a Mobile Legends match beside a gaming keyboard", caption: "Game time" }
+    ]
+  });
+}
+
 /* ---------- feeds ---------- */
 function feedXml(posts) {
   const absolutize = (html) => html.replace(/(src|href)="\/(?!\/)/g, `$1="${SITE.url}/`);
@@ -513,6 +589,8 @@ async function main() {
   const tagCounts = new Map([...tagMap].map(([t, l]) => [t, l.length]));
 
   await write("index.html", homePage(posts));
+  await write("enzo/index.html", enzoPage());
+  await write("jef/index.html", jefPage());
   await write("posts/index.html", postsPage(posts, tagCounts));
   for (const [i, p] of posts.entries()) await write(`posts/${p.slug}/index.html`, postPage(p, posts[i - 1], posts[i + 1]));
   for (const [tag, list] of tagMap) await write(`tags/${slugify(tag)}/index.html`, tagPage(tag, list));
@@ -522,6 +600,8 @@ async function main() {
     "sitemap.xml",
     sitemapXml([
       { loc: "/", lastmod: posts[0] && isoDate(posts[0].date) },
+      { loc: "/enzo/" },
+      { loc: "/jef/" },
       { loc: "/posts/", lastmod: posts[0] && isoDate(posts[0].date) },
       ...posts.map((p) => ({ loc: p.url, lastmod: isoDate(p.updated || p.date) })),
       ...[...tagMap.keys()].map((t) => ({ loc: `/tags/${slugify(t)}/` })),
