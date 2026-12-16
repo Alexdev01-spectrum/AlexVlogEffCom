@@ -297,22 +297,7 @@ function homePage(posts) {
 </div>
 
 
-<section class="section wrap people-section" aria-labelledby="people-title">
-  <div class="section-head reveal">
-    <div><p class="eyebrow">People &amp; passions</p><h2 id="people-title">Stories beyond the classroom</h2></div>
-    <span class="section-note">Three perspectives. One blog.</span>
-  </div>
-  <div class="people-grid">
-    <a class="person-card person-card--enzo reveal" href="/enzo/">
-      <img src="/images/enzo/Messenger_creation_59DA331C-D284-406C-9BE3-37642598EF24.jpeg" alt="Enzo playing pickleball on court" loading="lazy">
-      <span class="person-card__shade"></span><span class="person-card__copy"><small>SPORTS · PICKLEBALL</small><strong>Enzo</strong><span>On court, in the moment <b>↗</b></span></span>
-    </a>
-    <a class="person-card person-card--jef reveal" href="/jef/">
-      <img src="/images/jef/Messenger_creation_6BBA6708-EC09-492B-9EDB-702E8DB1FD45.jpeg" alt="Mobile Legends gameplay on a phone" loading="lazy">
-      <span class="person-card__shade"></span><span class="person-card__copy"><small>GAMING · MOBILE LEGENDS</small><strong>Jef</strong><span>Game on, one match at a time <b>↗</b></span></span>
-    </a>
-  </div>
-</section>
+
 
 <section class="section wrap" aria-labelledby="latest-title">
   <div class="section-head reveal">
